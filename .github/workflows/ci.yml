@@ -29,7 +29,6 @@ jobs:
           install: false
           start: npm run preview
           wait-on: http://localhost:4321
-          browser: chrome
       - uses: actions/upload-artifact@v7
         with:
           name: dist
