@@ -1,15 +1,14 @@
-import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
-
-// https://astro.build/config
+import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
-
-// https://astro.build/config
-import tailwind from "@astrojs/tailwind";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.azech.tech/",
-  integrations: [mdx(), sitemap(), react(), tailwind()]
+    site: "https://www.azech.tech/",
+    integrations: [mdx(), sitemap(), react()],
+    vite: {
+        plugins: [tailwindcss()],
+    },
 });

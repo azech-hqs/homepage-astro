@@ -13,7 +13,7 @@ export const Navbar = () => {
             <div className="flex flex-1 justify-end md:justify-center">
                 <nav className="pointer-events-auto z-40" id="navbar">
                     <button
-                        className="group flex items-center px-4 py-2 text-zinc-800 focus:outline-none dark:text-zinc-200 md:hidden"
+                        className="group flex items-center px-4 py-2 text-zinc-800 focus:outline-hidden md:hidden dark:text-zinc-200"
                         onClick={toggleMenu}
                         aria-label="Menu"
                     >
@@ -35,7 +35,7 @@ export const Navbar = () => {
                     <ul
                         className={`${
                             isOpen ? "absolute block" : "hidden"
-                        } rounded bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 md:flex`}
+                        } rounded-sm bg-white/90 px-3 text-sm font-medium text-zinc-800 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm md:flex dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10`}
                     >
                         <NavBarItem title="Home" href="/" />
                         <NavBarItem title="Publications" href="/publications" />
