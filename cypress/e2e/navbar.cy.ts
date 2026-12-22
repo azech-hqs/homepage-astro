@@ -19,6 +19,11 @@ describe("Navbar", () => {
 
         cy.get("#navbar button").click();
         cy.getBySel("navbar-publications").should("be.visible");
+        // The open menu must not run off the right edge of the screen.
+        cy.get("#navbar ul").should(($menu) => {
+            const page = $menu[0].ownerDocument.documentElement;
+            expect($menu[0].getBoundingClientRect().right).to.be.at.most(page.clientWidth);
+        });
 
         cy.get("#navbar button").click();
         cy.getBySel("navbar-publications").should("not.be.visible");

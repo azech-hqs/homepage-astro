@@ -1,68 +1,44 @@
-# Astro Starter Kit: Blog
+# azech.tech
 
-```
-npm create astro@latest -- --template blog
-```
+Source code of my personal website, [www.azech.tech](https://www.azech.tech/). It is a static site
+built with [Astro](https://astro.build/), [React](https://react.dev/) and
+[Tailwind CSS](https://tailwindcss.com/).
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/s/github/withastro/astro/tree/latest/examples/blog)
+## Setup
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+You need the Node version from `.nvmrc`. With `fnm`:
 
-
-![blog](https://user-images.githubusercontent.com/4677417/186189140-4ef17aac-c3c9-4918-a8c2-ce86ba1bb394.png)
-
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+fnm use
+npm ci
+npm run dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The development server runs at <http://localhost:4321>.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Commands
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+| Command                | Action                                    |
+| :--------------------- | :---------------------------------------- |
+| `npm run dev`          | Start the development server              |
+| `npm run build`        | Check types and build the site to `dist/` |
+| `npm run preview`      | Serve the built site locally              |
+| `npm run lint`         | Run ESLint                                |
+| `npm run format`       | Check formatting                          |
+| `npm run format:write` | Fix formatting                            |
+| `npx cypress run`      | Run the end-to-end tests                  |
 
-Any static assets, like images, can be placed in the `public/` directory.
+The Cypress tests need a running site, so start `npm run preview` in another terminal first.
 
-## 🧞 Commands
+## Publications
 
-All commands are run from the root of the project, from a terminal:
+The publications page is generated from `src/assets/publications.json`. To add a publication, add an
+entry there.
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+## Deployment
 
-## 👀 Want to learn more?
+Every push to `main` runs the checks and tests in GitHub Actions. If they pass, the built site is
+committed to the `deploy` branch, and Hostinger copies that branch to the web server.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Do not edit `deploy` by hand, because the next deployment overwrites it. To undo a release, revert
+the commit on `main`.
