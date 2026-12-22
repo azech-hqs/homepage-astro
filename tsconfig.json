@@ -3,7 +3,6 @@
     "compilerOptions": {
         "jsx": "react-jsx",
         "jsxImportSource": "react",
-        "ignoreDeprecations": "5.0",
         "verbatimModuleSyntax": true
     },
     "include": [".astro/types.d.ts", "**/*"],
