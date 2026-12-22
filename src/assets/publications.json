@@ -1,5 +1,24 @@
 [
     {
+        "title": "Origins of the selectivity of late transition metals of Group 9 and Group 10 for oxidative addition of C–H vs. C–Cl bonds.",
+        "journal": "Chem. Sci.",
+        "authors": [
+            "Y. Qiu",
+            "A. J. Sterling",
+            "K. K. Ikeda",
+            "A. Zech",
+            "M. Loipersberger",
+            "D. Hait",
+            "M. Head-Gordon",
+            "J. F. Hartwig"
+        ],
+        "year": "2026",
+        "volume": "17",
+        "page": "10441–10455",
+        "doi": "10.1039/d6sc00090h",
+        "keywords": ["#oxidative-addition", "#ALMO-EDA"]
+    },
+    {
         "title": "Second-Generation Energy Decomposition Analysis of Intermolecular Interaction Energies from the Second-Order Mo̷ller–Plesset Theory: An Extensible, Orthogonal Formulation with Useful Basis Set Convergence for All Terms",
         "journal": "J. Chem. Theory Comput.",
         "authors": [
