@@ -3,17 +3,18 @@ describe("Privacy policy", () => {
         cy.visit("/");
     });
 
-    it.skip("should open and close", () => {
-        cy.get('[data-cy="open-privacy-policy"]').should("exist");
+    it("should open and close", () => {
         cy.get('[data-cy="title-privacy-policy"]').should("not.exist");
 
-        // open modal
+        // The component hydrates once it is visible; Astro then removes the "ssr" attribute.
+        cy.get('[data-cy="open-privacy-policy"]').scrollIntoView();
         cy.get('[data-cy="open-privacy-policy"]')
-            .click()
-            .then(() => {
-                cy.get('[data-cy="title-privacy-policy"]').should("exist");
-                cy.get('[data-cy="close-privacy-policy"]').should("exist");
-            });
+            .closest("astro-island")
+            .should("not.have.attr", "ssr");
+
+        // open modal
+        cy.get('[data-cy="open-privacy-policy"]').click();
+        cy.get('[data-cy="title-privacy-policy"]').should("be.visible");
 
         // close modal
         cy.get('[data-cy="close-privacy-policy"]').click();

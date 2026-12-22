@@ -1,11 +1,13 @@
-import type { Component } from "solid-js";
+interface Props {
+    title: string;
+    href: string;
+}
 
-export const NavBarItem: Component<{ title: string; href: string }> = (props) => {
-    const { title, href } = props;
+export const NavBarItem = ({ title, href }: Props) => {
     return (
         <li data-test={`navbar-${title.toLowerCase()}`}>
             <a
-                class="relative block px-3 py-2 transition hover:text-blue-600 dark:hover:text-blue-400"
+                className="relative block px-3 py-2 transition hover:text-blue-600 dark:hover:text-blue-400"
                 href={href}
             >
                 {title}
