@@ -2,7 +2,6 @@ import eslint from "@eslint/js";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import eslintPluginAstro from "eslint-plugin-astro";
-import eslintPluginPrettier from "eslint-plugin-prettier";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default defineConfig(
@@ -34,10 +33,5 @@ export default defineConfig(
     },
 
     // Astro
-    ...eslintPluginAstro.configs.recommended,
-    {
-        plugins: {
-            prettier: eslintPluginPrettier,
-        },
-    }
+    ...eslintPluginAstro.configs.recommended
 );
