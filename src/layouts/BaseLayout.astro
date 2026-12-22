@@ -28,10 +28,10 @@ const { title, description, heroImage } = frontmatter;
             <Header />
             <main>
                 <JustifiedContent class="mt-9 sm:px-8">
-                    <article class="prose prose-zinc dark:prose-invert prose-img:rounded">
+                    <article class="prose prose-zinc dark:prose-invert prose-img:rounded-sm">
                         {heroImage && <img width={720} height={360} src={heroImage} alt="" />}
                         <h1 class="mt-1 text-lg">{title}</h1>
-                        <hr class="border-1 my-4 border-solid border-zinc-300" />
+                        <hr class="not-prose my-4 border-solid border-zinc-300" />
                         <slot />
                     </article>
                 </JustifiedContent>

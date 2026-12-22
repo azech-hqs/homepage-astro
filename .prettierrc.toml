@@ -6,6 +6,7 @@ singleQuote = false
 trailingComma = "es5"
 bracketSpacing = true
 endOfLine = "lf"
+tailwindStylesheet = "./src/styles/global.css"
 plugins = [
     "prettier-plugin-astro",
     "prettier-plugin-tailwindcss" # MUST come last

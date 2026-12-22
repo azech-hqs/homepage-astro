@@ -1,9 +1,11 @@
 import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import eslintPluginAstro from "eslint-plugin-astro";
 import eslintPluginPrettier from "eslint-plugin-prettier";
+import reactHooks from "eslint-plugin-react-hooks";
 
-export default tseslint.config(
+export default defineConfig(
     {
         // Note: there should be no other properties in this object
         ignores: ["**/dist", "**/node_modules", "**/.astro", "**/.github", "**/.changeset"],
@@ -23,6 +25,12 @@ export default tseslint.config(
         rules: {
             "@typescript-eslint/triple-slash-reference": "off",
         },
+    },
+
+    // React
+    {
+        files: ["**/*.tsx"],
+        extends: [reactHooks.configs.flat.recommended],
     },
 
     // Astro
