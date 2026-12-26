@@ -15,19 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      # Installs pnpm (version from package.json), Node (version from .nvmrc) and the dependencies.
+      - uses: pnpm/setup@v3
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run format
-      - run: npm run build
+          cache: true
+          require-lockfile: true
+      # A cached pnpm store can skip Cypress' install script, which downloads the binary.
+      - run: pnpm exec cypress install
+      - run: pnpm run lint
+      - run: pnpm run format
+      - run: pnpm run build
       - name: Cypress
         uses: cypress-io/github-action@v7
         with:
           install: false
-          start: npm run preview
+          start: pnpm run preview
           wait-on: http://localhost:4321
       - uses: actions/upload-artifact@v7
         with:

@@ -6,29 +6,29 @@ built with [Astro](https://astro.build/), [React](https://react.dev/) and
 
 ## Setup
 
-You need the Node version from `.nvmrc`. With `fnm`:
+You need the Node version from `.nvmrc` and [pnpm](https://pnpm.io/installation). With `fnm`:
 
 ```sh
 fnm use
-npm ci
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 The development server runs at <http://localhost:4321>.
 
 ## Commands
 
-| Command                | Action                                    |
-| :--------------------- | :---------------------------------------- |
-| `npm run dev`          | Start the development server              |
-| `npm run build`        | Check types and build the site to `dist/` |
-| `npm run preview`      | Serve the built site locally              |
-| `npm run lint`         | Run ESLint                                |
-| `npm run format`       | Check formatting                          |
-| `npm run format:write` | Fix formatting                            |
-| `npx cypress run`      | Run the end-to-end tests                  |
+| Command                 | Action                                    |
+| :---------------------- | :---------------------------------------- |
+| `pnpm run dev`          | Start the development server              |
+| `pnpm run build`        | Check types and build the site to `dist/` |
+| `pnpm run preview`      | Serve the built site locally              |
+| `pnpm run lint`         | Run ESLint                                |
+| `pnpm run format`       | Check formatting                          |
+| `pnpm run format:write` | Fix formatting                            |
+| `pnpm exec cypress run` | Run the end-to-end tests                  |
 
-The Cypress tests need a running site, so start `npm run preview` in another terminal first.
+The Cypress tests need a running site, so start `pnpm run preview` in another terminal first.
 
 ## Publications
 

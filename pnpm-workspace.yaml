@@ -1,0 +1,5 @@
+# Dependencies may only run install scripts if they are listed here.
+allowBuilds:
+  cypress: true # downloads the Cypress binary
+
+minimumReleaseAge: 4320

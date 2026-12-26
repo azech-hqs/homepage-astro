@@ -6,20 +6,20 @@ React 19 and Tailwind CSS 4.
 ## Commands
 
 ```sh
-npm run dev           # development server on http://localhost:4321
-npm run lint          # ESLint for src and cypress
-npm run format        # Prettier check for src (format:write fixes)
-npm run build         # type check, then build to dist/
-npm run preview       # serve dist/ on http://localhost:4321
-npx cypress run       # end-to-end tests, need a running preview
-npx tsc -p cypress --noEmit   # type check the tests
+pnpm run dev              # development server on http://localhost:4321
+pnpm run lint             # ESLint for src and cypress
+pnpm run format           # Prettier check for src (format:write fixes)
+pnpm run build            # type check, then build to dist/
+pnpm run preview          # serve dist/ on http://localhost:4321
+pnpm exec cypress run     # end-to-end tests, need a running preview
+pnpm exec tsc -p cypress --noEmit  # type check the tests
 ```
 
 - Build before running Cypress. CI tests the production build, not the dev server.
 - When an AI agent runs `astro preview`, it starts in the background. Stop it with
-  `npx astro preview stop`.
+  `pnpm exec astro preview stop`.
 - The pre-commit hook runs ESLint and Prettier on staged files, including files outside `src` that
-  `npm run format` does not cover.
+  `pnpm run format` does not cover.
 
 ## Structure
 
@@ -58,6 +58,10 @@ to the `deploy` branch, and Hostinger copies that branch to `public_html`.
 
 ## Version constraints
 
+- **pnpm:** the exact version is set in `packageManager` in `package.json`, which CI also reads. Do
+  not use npm or Corepack.
+- **Install scripts:** pnpm blocks them for dependencies not listed under `allowBuilds` in
+  `pnpm-workspace.yaml`, and the install fails until each one is set to `true` or `false`.
 - **Node:** 24, set in `.nvmrc`, which both `fnm` and CI read. Astro 7 needs at least 22.23.4.
 - **TypeScript:** stay on 6.0.x. As of December 2026, `typescript-eslint` requires `<6.1.0` and
   `@astrojs/check` supports only 5 and 6. Check both before moving to 7.
