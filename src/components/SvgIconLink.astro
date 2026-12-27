@@ -1,0 +1,22 @@
+---
+export interface Props {
+    url: string;
+    /** Names the link for screen readers and is shown as a tooltip. */
+    title: string;
+    /** Coordinate system of the paths in the slot. Copy it from the original SVG file. */
+    viewBox?: string;
+}
+
+const { url, title, viewBox = "0 0 24 24" } = Astro.props;
+---
+
+<a href={url} class="group rounded-lg" target="_blank" aria-label={title}>
+    <svg
+        viewBox={viewBox}
+        aria-hidden="true"
+        class="size-6 fill-zinc-500 transition group-hover:fill-zinc-600 dark:fill-zinc-400 dark:group-hover:fill-zinc-300"
+    >
+        <title>{title}</title>
+        <slot />
+    </svg>
+</a>
