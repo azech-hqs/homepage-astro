@@ -2,15 +2,36 @@
 export interface Props {
     title: string;
     authors: string[];
-    journal: string;
-    volume: string;
+    journal?: string;
+    volume?: string;
     page: string;
     year: string;
     doi?: string;
     keywords?: string[];
+    prePrint?: string;
+    prePrintId?: string;
+    prePrintClass?: string;
 }
 
-const { title, authors, journal, volume, page, year, doi, keywords } = Astro.props;
+const {
+    title,
+    authors,
+    journal,
+    volume,
+    page,
+    year,
+    doi,
+    keywords,
+    prePrint,
+    prePrintId,
+    prePrintClass,
+} = Astro.props;
+
+const hasVolume = volume !== "" && volume !== undefined;
+const hasCitation = journal && volume && page;
+
+const showPreprint = prePrint && prePrintId;
+const prePrintClassString = prePrintClass ? `[${prePrintClass}]` : null;
 ---
 
 <article class="not-prose group relative flex flex-col items-start">
@@ -22,12 +43,21 @@ const { title, authors, journal, volume, page, year, doi, keywords } = Astro.pro
         </a>
     </h2>
     <p class="relative z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">{authors.join(", ")}</p>
-    <div class="relative z-10 mt-2 flex text-sm text-emerald-600 dark:text-emerald-400">
-        <p class="italic">{journal}</p>
-        <p class="ml-2 font-semibold">{volume},</p>
-        <p class="ml-2">{page}</p>
-        <p class="ml-2 font-semibold">({year})</p>
-    </div>
+    {hasCitation && (
+        <div class="relative z-10 mt-2 flex text-sm text-emerald-600 dark:text-emerald-400">
+            <span class="italic">{journal}</span>
+            <span class="ml-2 font-semibold">{hasVolume && volume + ","}</span>
+            <span class="ml-2">{page}</span>
+            <span class="ml-2 font-semibold">({year})</span>
+        </div>
+    )}
+    {showPreprint && (
+        <div class="relative flex z-10 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+            <span class="font-semibold">Pre-print:</span>
+            <span class="ml-2">{`${prePrint}:${prePrintId} ${prePrintClassString}`}</span>
+            <span class="ml-2 font-semibold">({year})</span>
+        </div>
+    )}
     <div class="relative z-10 mt-2 flex text-sm text-zinc-600 dark:text-zinc-400">
         {keywords?.length && keywords.map((k) => <p class="mr-2">{k}</p>)}
     </div>
